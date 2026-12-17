@@ -6,6 +6,18 @@
 <title>Augusto Vera Soriano | Ingeniería de Sistemas</title>
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
+<style>
+#contacto h2{text-align:center;margin:0 0 48px;font-size:clamp(32px,4vw,40px);letter-spacing:-1px}
+#contacto span{color:#13c9fd}.claro #contacto span{color:#006bb2}
+#contacto form{max-width:650px;margin:auto;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+#contacto input,#contacto textarea{width:100%;padding:15px;font:16px Arial,sans-serif;color:var(--texto);background:var(--panel);border:1px solid var(--linea);border-radius:8px}
+#contacto ::placeholder{color:var(--suave)}
+#contacto textarea{min-height:150px;resize:vertical}
+#contacto :focus-visible{outline:2px solid var(--azul);outline-offset:3px}
+#contacto button{justify-self:start;margin-top:28px;padding:14px 30px;border:none;border-radius:40px;background:linear-gradient(105deg,#007eba,#6944ed);font:bold 16px Arial;color:white}
+#contacto button:hover{filter:brightness(1.12)}
+#contacto output{font-size:14px;color:var(--suave)}#contacto output:empty{display:none}
+</style>
 </head>
 <body>
 <header><a href="#inicio" class="logo">AVS<span>.</span></a>
@@ -26,8 +38,28 @@
 <section id="proyectos"><small>03 / PROYECTOS</small><h2>Mis trabajos</h2>
 <div class="grid"><article><small>COMERCIO ELECTRÓNICO</small><h3>OverBlack</h3><p>Tienda de ropa urbana y zapatillas. El catálogo permite elegir tallas y agregar productos al carrito.</p></article>
 <article><small>CATÁLOGO WEB</small><h3>Marvix Urban</h3><p>Una web para presentar bancas, juegos infantiles, tachos de fibra de vidrio y postes de luz.</p></article></div></section>
-<section id="contacto"><small>04 / CONTACTO</small><h2>¿Conversamos?</h2>
-<a class="boton" href="https://github.com/veraaugno20-cyber">Mi perfil en GitHub ↗</a></section>
+<section id="contacto">
+<h2>Contácta<span>me</span></h2>
+<form id="mensaje">
+<input name="nombre" aria-label="Tu nombre" placeholder="Tu nombre" autocomplete="name" required maxlength="80" pattern=".*\S.*">
+<input name="correo" type="email" aria-label="Tu correo electrónico" placeholder="Tu correo electrónico" autocomplete="email" required maxlength="150">
+<textarea name="texto" aria-label="Escribe tu mensaje" placeholder="Escribe tu mensaje..." required maxlength="1200"></textarea>
+<button type="submit">Enviar mensaje</button>
+<output aria-live="polite"></output>
+</form>
+</section>
 </main>
-<footer>Augusto Vera Soriano · Lima, Perú <a href="#inicio">Volver al inicio ↑</a></footer>
+<footer><a href="https://github.com/veraaugno20-cyber">GitHub ↗</a> Augusto Vera Soriano · Lima, Perú <a href="#inicio">Volver al inicio ↑</a></footer>
+<script>
+document.querySelector('#mensaje').addEventListener('submit', function(event){
+  event.preventDefault();
+  const datos = new FormData(this);
+  const texto = datos.get('texto').trim();
+  const aviso = this.querySelector('output');
+  if (!texto) { aviso.textContent='Escribe un mensaje antes de continuar.'; return; }
+  const cuerpo = texto + '\n\n' + datos.get('nombre').trim() + '\n' + datos.get('correo');
+  aviso.textContent='Confirma el envío en tu aplicación de correo.';
+  location.href='mailto:veraaugno20@gmail.com?subject=Contacto%20desde%20el%20portafolio&body='+encodeURIComponent(cuerpo);
+});
+</script>
 </body></html>
