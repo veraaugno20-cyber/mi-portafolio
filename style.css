@@ -1,0 +1,33 @@
+:root{--fondo:#090f1d;--texto:#f3f6ff;--suave:#b4c2dc;--azul:#79caff;--linea:#293751;--panel:#101c33}
+body.claro{--fondo:#f5f9ff;--texto:#102044;--suave:#425474;--azul:#1056c4;--linea:#cddaf0;--panel:white}
+*{box-sizing:border-box}
+body{margin:auto;width:min(90%,1060px);font:17px Arial,sans-serif;background:var(--fondo);color:var(--texto)}
+header,nav,footer,.lista{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header,footer{padding:24px 0;font-size:15px}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+.logo{font-weight:900;font-size:32px}
+span,small,footer a{color:var(--azul)}
+small{font:bold 13px monospace;letter-spacing:2px}
+button,strong,article{border:1px solid var(--linea);background:var(--panel);color:inherit;border-radius:14px;padding:14px 20px}
+button{cursor:pointer;padding:10px 14px}
+section{border-bottom:1px solid var(--linea);padding:70px 0}
+#inicio,.grid{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:32px}
+#inicio{min-height:75vh}
+h1{font-size:clamp(58px,8vw,104px);letter-spacing:-.06em;line-height:.96;margin:26px 0}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.04em}
+p{color:var(--suave);line-height:1.65;max-width:720px}
+.boton{display:inline-block;padding:16px 22px;background:var(--azul);color:var(--fondo);border-radius:10px;font-weight:bold;margin-top:12px}
+.arte{display:grid;place-items:center;width:85%;margin:auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 20%,#86f7ff,#2864ed 41%,#19248c 65%,#080e27 82%);box-shadow:0 0 65px #246cef44;position:relative}
+.arte:after{content:'';position:absolute;width:116%;height:41%;border:2px solid #83cdff;border-top-color:transparent;border-radius:50%;transform:rotate(-28deg)}
+b{font:bold clamp(48px,7vw,90px) monospace;color:white}
+.lista{justify-content:start}
+.grid{grid-template-columns:1fr 1fr;align-items:stretch}
+article{padding:28px}
+h3{font-size:30px;margin-bottom:10px}
+@media(max-width:720px){
+nav{order:3;width:100%;font-size:13px;gap:6px}
+#inicio,.grid{grid-template-columns:1fr}
+section{padding:44px 0}
+.arte{width:55%}
+}
