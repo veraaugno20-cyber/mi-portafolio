@@ -17,6 +17,10 @@
 #contacto button{justify-self:start;margin-top:28px;padding:14px 30px;border:none;border-radius:40px;background:linear-gradient(105deg,#007eba,#6944ed);font:bold 16px Arial;color:white}
 #contacto button:hover{filter:brightness(1.12)}
 #contacto output{font-size:14px;color:var(--suave)}#contacto output:empty{display:none}
+.arte.retrato::after{display:none}
+.arte.retrato{padding:4px;background:linear-gradient(140deg,#7fefff,#3166ff 55%,#9b78ff)}
+.retrato img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--fondo)}
+@media(max-width:720px){.arte{grid-row:1;width:min(62%,240px)}}
 </style>
 </head>
 <body>
@@ -61,5 +65,20 @@ document.querySelector('#mensaje').addEventListener('submit', function(event){
   aviso.textContent='Confirma el envío en tu aplicación de correo.';
   location.href='mailto:veraaugno20@autonoma.edu.pe?subject=Contacto%20desde%20el%20portafolio&body='+encodeURIComponent(cuerpo);
 });
+</script>
+<script>
+const marco = document.querySelector('.arte');
+const foto = new Image();
+foto.alt = 'Augusto Vera Soriano';
+foto.onload = () => {
+  marco.replaceChildren(foto);
+  marco.removeAttribute('aria-hidden');
+  marco.classList.add('retrato');
+};
+foto.onerror = () => {
+  foto.onerror = null;
+  foto.src = 'Retrato profesional con traje azul marino.png';
+};
+foto.src = 'augusto.png';
 </script>
 </body></html>
