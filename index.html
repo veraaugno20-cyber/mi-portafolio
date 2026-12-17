@@ -58,8 +58,8 @@ document.querySelector('#mensaje').addEventListener('submit', function(event){
   const aviso = this.querySelector('output');
   if (!texto) { aviso.textContent='Escribe un mensaje antes de continuar.'; return; }
   const cuerpo = texto + '\n\n' + datos.get('nombre').trim() + '\n' + datos.get('correo');
-  aviso.textContent='Añade el destinatario y confirma el envío en tu aplicación de correo.';
-  location.href='mailto:?subject=Contacto%20desde%20el%20portafolio&body='+encodeURIComponent(cuerpo);
+  aviso.textContent='Confirma el envío en tu aplicación de correo.';
+  location.href='mailto:veraaugno20@autonoma.edu.pe?subject=Contacto%20desde%20el%20portafolio&body='+encodeURIComponent(cuerpo);
 });
 </script>
 </body></html>
